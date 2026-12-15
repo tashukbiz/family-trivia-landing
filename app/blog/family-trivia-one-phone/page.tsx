@@ -144,7 +144,7 @@ export default function FamilyTriviaOnePhonePage() {
             <header className='flex items-center justify-between whitespace-nowrap bg-white/70 dark:bg-background-dark/70 backdrop-blur-md rounded-full px-8 py-3 shadow-sm mb-8'>
               <Link
                 href='/'
-                className='flex items-center gap-4 text-slate-900 dark:text-white hover:opacity-80 transition-opacity'
+                className='flex items-center gap-4 text-slate-900 dark:text-white'
               >
                 <Image
                   src='/favicon.ico'
@@ -160,7 +160,7 @@ export default function FamilyTriviaOnePhonePage() {
               <div className='hidden md:flex flex-1 justify-end gap-8'>
                 <a
                   href='#cta'
-                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide'
                 >
                   <span className='truncate'>Download</span>
                 </a>
@@ -171,7 +171,7 @@ export default function FamilyTriviaOnePhonePage() {
             <div className='mb-6'>
               <Link
                 href='/blog'
-                className='text-primary hover:underline text-sm'
+                className='text-primary text-sm'
               >
                 &larr; Back to Blog
               </Link>
@@ -343,7 +343,7 @@ export default function FamilyTriviaOnePhonePage() {
                       <h3 className='text-xl font-bold text-gray-900 dark:text-white mb-1'>
                         <Link
                           href={topic.href}
-                          className='text-primary hover:underline'
+                          className='text-primary'
                         >
                           {topic.text}
                         </Link>
@@ -365,7 +365,7 @@ export default function FamilyTriviaOnePhonePage() {
                   <li>
                     <Link
                       href='/blog/how-to-play-family-trivia-game'
-                      className='text-primary font-semibold hover:underline'
+                      className='text-primary font-semibold'
                     >
                       How to Play Family Trivia
                     </Link>{' '}
@@ -375,7 +375,7 @@ export default function FamilyTriviaOnePhonePage() {
                   <li>
                     <Link
                       href='/blog/family-game-night-ideas'
-                      className='text-primary font-semibold hover:underline'
+                      className='text-primary font-semibold'
                     >
                       Family Game Night Ideas for Every Age
                     </Link>{' '}
@@ -421,7 +421,7 @@ export default function FamilyTriviaOnePhonePage() {
               </p>
               <DownloadButtons
                 containerClassName='flex-wrap gap-4 flex justify-center'
-                buttonClassName='flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                buttonClassName='flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-wide'
               />
             </section>
           </div>

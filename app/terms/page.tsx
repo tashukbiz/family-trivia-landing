@@ -16,7 +16,7 @@ export default function TermsPage() {
         <div className='mb-8'>
           <Link
             href='/'
-            className='text-primary hover:underline mb-4 inline-block'
+            className='text-primary mb-4 inline-block'
           >
             &larr; Back to Home
           </Link>
@@ -376,7 +376,7 @@ export default function TermsPage() {
               Email:{' '}
               <a
                 href='mailto:familytrivia.app@gmail.com'
-                className='text-primary hover:underline'
+                className='text-primary'
               >
                 familytrivia.app@gmail.com
               </a>

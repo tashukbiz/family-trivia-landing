@@ -124,7 +124,7 @@ export default function BlogPage() {
             <header className='flex items-center justify-between whitespace-nowrap bg-white/70 dark:bg-background-dark/70 backdrop-blur-md rounded-full px-8 py-3 shadow-sm'>
               <Link
                 href='/'
-                className='flex items-center gap-4 text-slate-900 dark:text-white hover:opacity-80 transition-opacity'
+                className='flex items-center gap-4 text-slate-900 dark:text-white'
               >
                 <Image
                   src='/favicon.ico'
@@ -140,7 +140,7 @@ export default function BlogPage() {
               <div className='hidden md:flex flex-1 justify-end gap-8'>
                 <a
                   href='#cta'
-                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide'
                 >
                   <span className='truncate'>Download</span>
                 </a>
@@ -164,16 +164,16 @@ export default function BlogPage() {
                 {posts.map((post) => (
                   <article
                     key={post.slug}
-                    className='bg-gray-50 dark:bg-slate-800 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow duration-200'
+                    className='bg-gray-50 dark:bg-slate-800 rounded-lg p-6 shadow-sm'
                   >
-                    <Link href={`/blog/${post.slug}`} className='group'>
-                      <h2 className='text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary transition-colors'>
+                    <Link href={`/blog/${post.slug}`}>
+                      <h2 className='text-2xl font-bold text-gray-900 dark:text-white mb-3'>
                         {post.title}
                       </h2>
                       <p className='text-gray-600 dark:text-gray-400 mb-4 line-clamp-3'>
                         {post.description}
                       </p>
-                      <span className='text-primary font-semibold group-hover:underline'>
+                      <span className='text-primary font-semibold'>
                         Read more &rarr;
                       </span>
                     </Link>
@@ -203,7 +203,7 @@ export default function BlogPage() {
               </p>
               <DownloadButtons
                 containerClassName='flex-wrap gap-4 flex justify-center'
-                buttonClassName='flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                buttonClassName='flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-wide'
               />
             </section>
             <footer className='mt-8 flex gap-5 text-sm'>

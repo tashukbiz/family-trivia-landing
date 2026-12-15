@@ -285,7 +285,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
             <header className='flex items-center justify-between whitespace-nowrap bg-white/70 dark:bg-background-dark/70 backdrop-blur-md rounded-full px-8 py-3 shadow-sm mb-8'>
               <Link
                 href='/'
-                className='flex items-center gap-4 text-slate-900 dark:text-white hover:opacity-80 transition-opacity'
+                className='flex items-center gap-4 text-slate-900 dark:text-white'
               >
                 <Image
                   src='/favicon.ico'
@@ -301,7 +301,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
               <div className='hidden md:flex flex-1 justify-end gap-8'>
                 <a
                   href='#cta'
-                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide'
                 >
                   <span className='truncate'>Download</span>
                 </a>
@@ -312,7 +312,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
             <div className='mb-6'>
               <Link
                 href='/blog'
-                className='text-primary hover:underline text-sm'
+                className='text-primary text-sm'
               >
                 &larr; Back to Blog
               </Link>
@@ -428,7 +428,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                     questions? Our{' '}
                     <a
                       href='https://familytrivia.app/'
-                      className='font-bold text-primary hover:underline'
+                      className='font-bold text-primary'
                       target='_blank'
                       rel='noopener noreferrer'
                     >
@@ -479,7 +479,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                             {item.q}
                           </h3>
                           <details className='group'>
-                            <summary className='cursor-pointer text-primary hover:text-primary/80 font-medium flex items-center gap-2'>
+                            <summary className='cursor-pointer text-primary font-medium flex items-center gap-2'>
                               <span>Show Answer</span>
                               <span className='material-symbols-outlined text-sm transition-transform group-open:rotate-180'>
                                 expand_more
@@ -517,7 +517,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                             {item.q}
                           </h3>
                           <details className='group'>
-                            <summary className='cursor-pointer text-primary hover:text-primary/80 font-medium flex items-center gap-2'>
+                            <summary className='cursor-pointer text-primary font-medium flex items-center gap-2'>
                               <span>Show Answer</span>
                               <span className='material-symbols-outlined text-sm transition-transform group-open:rotate-180'>
                                 expand_more
@@ -558,7 +558,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                             {item.q}
                           </h3>
                           <details className='group'>
-                            <summary className='cursor-pointer text-primary hover:text-primary/80 font-medium flex items-center gap-2'>
+                            <summary className='cursor-pointer text-primary font-medium flex items-center gap-2'>
                               <span>Show Answer</span>
                               <span className='material-symbols-outlined text-sm transition-transform group-open:rotate-180'>
                                 expand_more
@@ -598,7 +598,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
 
                   <DownloadButtons
                     containerClassName='flex flex-col sm:flex-row gap-4 justify-center items-center mb-6'
-                    buttonClassName='w-full sm:w-auto flex cursor-pointer items-center justify-center rounded-full h-12 px-8 bg-primary text-white text-base font-bold tracking-wide hover:opacity-90 transition-opacity shadow-lg'
+                    buttonClassName='w-full sm:w-auto flex cursor-pointer items-center justify-center rounded-full h-12 px-8 bg-primary text-white text-base font-bold tracking-wide shadow-lg'
                   />
                 </div>
 
@@ -628,7 +628,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                             {item.q}
                           </h3>
                           <details className='group'>
-                            <summary className='cursor-pointer text-primary hover:text-primary/80 font-medium flex items-center gap-2'>
+                            <summary className='cursor-pointer text-primary font-medium flex items-center gap-2'>
                               <span>Show Answer</span>
                               <span className='material-symbols-outlined text-sm transition-transform group-open:rotate-180'>
                                 expand_more
@@ -671,7 +671,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                             {item.q}
                           </h3>
                           <details className='group'>
-                            <summary className='cursor-pointer text-primary hover:text-primary/80 font-medium flex items-center gap-2'>
+                            <summary className='cursor-pointer text-primary font-medium flex items-center gap-2'>
                               <span>Show Answer</span>
                               <span className='material-symbols-outlined text-sm transition-transform group-open:rotate-180'>
                                 expand_more
@@ -816,7 +816,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                   <Link
                     href='/blog/trivia-questions-for-kids'
-                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 hover:border-primary transition-colors'
+                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700'
                   >
                     <h3 className='text-lg font-bold text-gray-900 dark:text-white mb-2'>
                       General Trivia Questions for Kids
@@ -827,7 +827,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                   </Link>
                   <Link
                     href='/blog/kids-trivia-questions'
-                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 hover:border-primary transition-colors'
+                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700'
                   >
                     <h3 className='text-lg font-bold text-gray-900 dark:text-white mb-2'>
                       More Kids Trivia Questions
@@ -838,7 +838,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                   </Link>
                   <Link
                     href='/blog/fun-trivia-questions-for-kids'
-                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 hover:border-primary transition-colors'
+                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700'
                   >
                     <h3 className='text-lg font-bold text-gray-900 dark:text-white mb-2'>
                       Fun Trivia Questions for Kids
@@ -849,7 +849,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
                   </Link>
                   <Link
                     href='/blog/disney-trivia-questions-for-kids'
-                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 hover:border-primary transition-colors'
+                    className='bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700'
                   >
                     <h3 className='text-lg font-bold text-gray-900 dark:text-white mb-2'>
                       Disney Trivia for Kids
@@ -864,7 +864,7 @@ export default function BibleTriviaQuestionsForKidsPage() {
 
             {/* Back to Blog Home Link */}
             <div className='mt-12 pt-8 border-t border-gray-200 dark:border-slate-700'>
-              <Link href='/blog' className='text-primary hover:underline'>
+              <Link href='/blog' className='text-primary'>
                 &larr; Back to Blog
               </Link>
             </div>

@@ -187,7 +187,7 @@ export default function DisneyTriviaForKidsPage() {
             <header className='flex items-center justify-between whitespace-nowrap bg-white/70 dark:bg-background-dark/70 backdrop-blur-md rounded-full px-8 py-3 shadow-sm mb-8'>
               <Link
                 href='/'
-                className='flex items-center gap-4 text-slate-900 dark:text-white hover:opacity-80 transition-opacity'
+                className='flex items-center gap-4 text-slate-900 dark:text-white'
               >
                 <Image
                   src='/favicon.ico'
@@ -203,7 +203,7 @@ export default function DisneyTriviaForKidsPage() {
               <div className='hidden md:flex flex-1 justify-end gap-8'>
                 <a
                   href='#cta'
-                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide'
                 >
                   <span className='truncate'>Download</span>
                 </a>
@@ -213,7 +213,7 @@ export default function DisneyTriviaForKidsPage() {
             <div className='mb-6'>
               <Link
                 href='/blog'
-                className='text-primary hover:underline text-sm'
+                className='text-primary text-sm'
               >
                 &larr; Back to Blog
               </Link>
@@ -238,7 +238,7 @@ export default function DisneyTriviaForKidsPage() {
                   details. For a bigger Disney collection, start with our{' '}
                   <Link
                     href='/blog/disney-trivia-questions'
-                    className='text-primary font-semibold hover:underline'
+                    className='text-primary font-semibold'
                   >
                     Disney trivia questions hub
                   </Link>{' '}
@@ -354,7 +354,7 @@ export default function DisneyTriviaForKidsPage() {
                 </p>
                 <DownloadButtons
                   containerClassName='flex flex-col sm:flex-row gap-4 justify-center items-center'
-                  buttonClassName='w-full sm:w-auto flex cursor-pointer items-center justify-center rounded-full h-12 px-8 bg-primary text-white text-base font-bold tracking-wide hover:opacity-90 transition-opacity'
+                  buttonClassName='w-full sm:w-auto flex cursor-pointer items-center justify-center rounded-full h-12 px-8 bg-primary text-white text-base font-bold tracking-wide'
                 />
               </section>
 
@@ -388,7 +388,7 @@ export default function DisneyTriviaForKidsPage() {
                   our{' '}
                   <Link
                     href='/blog/disney-trivia-questions'
-                    className='text-primary font-semibold hover:underline'
+                    className='text-primary font-semibold'
                   >
                     Disney trivia questions hub
                   </Link>{' '}
@@ -399,7 +399,7 @@ export default function DisneyTriviaForKidsPage() {
             </article>
 
             <div className='mt-12 pt-8 border-t border-gray-200 dark:border-slate-700'>
-              <Link href='/blog' className='text-primary hover:underline'>
+              <Link href='/blog' className='text-primary'>
                 &larr; Back to Blog
               </Link>
             </div>

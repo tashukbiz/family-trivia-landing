@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Keep classes from the previous GitHub Pages export out of new builds. */
+@source not "../docs";
 
 @theme inline {
   --color-primary: #2b6cee;

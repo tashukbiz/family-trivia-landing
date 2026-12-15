@@ -65,7 +65,7 @@ export default function ChristmasTriviaQuestionsPage() {
             <header className='flex items-center justify-between whitespace-nowrap bg-white/70 dark:bg-background-dark/70 backdrop-blur-md rounded-full px-8 py-3 shadow-sm mb-8'>
               <Link
                 href='/'
-                className='flex items-center gap-4 text-slate-900 dark:text-white hover:opacity-80 transition-opacity'
+                className='flex items-center gap-4 text-slate-900 dark:text-white'
               >
                 <Image
                   src='/favicon.ico'
@@ -81,7 +81,7 @@ export default function ChristmasTriviaQuestionsPage() {
               <div className='hidden md:flex flex-1 justify-end gap-8'>
                 <a
                   href='#cta'
-                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide'
                 >
                   <span className='truncate'>Download</span>
                 </a>
@@ -91,7 +91,7 @@ export default function ChristmasTriviaQuestionsPage() {
             <div className='mb-6'>
               <Link
                 href='/blog'
-                className='text-primary hover:underline text-sm'
+                className='text-primary text-sm'
               >
                 &larr; Back to Blog
               </Link>
@@ -198,7 +198,7 @@ export default function ChristmasTriviaQuestionsPage() {
                                   {'sheet' in item && item.sheet && <span className='ml-2 text-sm font-medium'>Easy round</span>}
                                 </h4>
                                 <details className='group'>
-                                  <summary className='cursor-pointer text-primary hover:text-primary/80 font-medium flex items-center gap-2'>
+                                  <summary className='cursor-pointer text-primary font-medium flex items-center gap-2'>
                                     <span>Show Answer</span>
                                     <span className='material-symbols-outlined text-sm transition-transform group-open:rotate-180'>
                                       expand_more
@@ -237,7 +237,7 @@ export default function ChristmasTriviaQuestionsPage() {
 
                   <DownloadButtons
                     containerClassName='flex flex-col sm:flex-row gap-4 justify-center items-center'
-                    buttonClassName='w-full sm:w-auto flex cursor-pointer items-center justify-center rounded-full h-12 px-8 bg-primary text-white text-base font-bold tracking-wide hover:opacity-90 transition-opacity shadow-lg'
+                    buttonClassName='w-full sm:w-auto flex cursor-pointer items-center justify-center rounded-full h-12 px-8 bg-primary text-white text-base font-bold tracking-wide shadow-lg'
                   />
                 </div>
               </section>
@@ -303,21 +303,21 @@ export default function ChristmasTriviaQuestionsPage() {
                   our{' '}
                   <Link
                     href='/blog/disney-movie-trivia'
-                    className='text-primary font-semibold hover:underline'
+                    className='text-primary font-semibold'
                   >
                     Disney movie trivia
                   </Link>{' '}
                   for movie lovers, these{' '}
                   <Link
                     href='/blog/trivia-questions-for-adults'
-                    className='text-primary font-semibold hover:underline'
+                    className='text-primary font-semibold'
                   >
                     trivia questions for adults
                   </Link>{' '}
                   for after the kids go to bed, or browse more{' '}
                   <Link
                     href='/blog/family-game-night-ideas'
-                    className='text-primary font-semibold hover:underline'
+                    className='text-primary font-semibold'
                   >
                     family game night ideas
                   </Link>{' '}
@@ -329,7 +329,7 @@ export default function ChristmasTriviaQuestionsPage() {
             </article>
 
             <div className='mt-12 pt-8 border-t border-gray-200 dark:border-slate-700'>
-              <Link href='/blog' className='text-primary hover:underline'>
+              <Link href='/blog' className='text-primary'>
                 &larr; Back to Blog
               </Link>
             </div>

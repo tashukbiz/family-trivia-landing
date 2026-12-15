@@ -157,7 +157,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
             <header className='flex items-center justify-between whitespace-nowrap bg-white/70 dark:bg-background-dark/70 backdrop-blur-md rounded-full px-8 py-3 shadow-sm mb-8'>
               <Link
                 href='/'
-                className='flex items-center gap-4 text-slate-900 dark:text-white hover:opacity-80 transition-opacity'
+                className='flex items-center gap-4 text-slate-900 dark:text-white'
               >
                 <Image
                   src='/favicon.ico'
@@ -173,7 +173,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
               <div className='hidden md:flex flex-1 justify-end gap-8'>
                 <a
                   href='#cta'
-                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                  className='flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide'
                 >
                   <span className='truncate'>Download</span>
                 </a>
@@ -183,7 +183,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
             <div className='mb-6'>
               <Link
                 href='/blog'
-                className='text-primary hover:underline text-sm'
+                className='text-primary text-sm'
               >
                 &larr; Back to Blog
               </Link>
@@ -307,7 +307,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
                     Link “disney trivia questions” to{' '}
                     <Link
                       href='/blog/disney-trivia-questions'
-                      className='text-primary font-semibold hover:underline'
+                      className='text-primary font-semibold'
                     >
                       Disney Trivia Questions
                     </Link>
@@ -317,7 +317,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
                     Link “disney trivia game” to{' '}
                     <Link
                       href='/blog/disney-trivia-game'
-                      className='text-primary font-semibold hover:underline'
+                      className='text-primary font-semibold'
                     >
                       Disney Trivia Game
                     </Link>
@@ -327,7 +327,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
                     Link “sports trivia questions” to{' '}
                     <Link
                       href='/blog/sports-trivia-for-kids'
-                      className='text-primary font-semibold hover:underline'
+                      className='text-primary font-semibold'
                     >
                       Sports Trivia for Kids
                     </Link>
@@ -337,7 +337,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
                     Link “bible trivia for kids” to{' '}
                     <Link
                       href='/blog/bible-trivia-questions-for-kids'
-                      className='text-primary font-semibold hover:underline'
+                      className='text-primary font-semibold'
                     >
                       Bible Trivia Questions for Kids
                     </Link>
@@ -347,7 +347,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
                     Link “movie trivia” to{' '}
                     <Link
                       href='/blog/disney-movie-trivia'
-                      className='text-primary font-semibold hover:underline'
+                      className='text-primary font-semibold'
                     >
                       Disney Movie Trivia
                     </Link>
@@ -406,7 +406,7 @@ export default function HowToPlayFamilyTriviaGamePage() {
               </p>
               <DownloadButtons
                 containerClassName='flex-wrap gap-4 flex justify-center'
-                buttonClassName='flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-wide hover:opacity-90 transition-opacity'
+                buttonClassName='flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-wide'
               />
             </section>
           </div>

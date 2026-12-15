@@ -37,7 +37,7 @@ export default function PrivacyPage() {
         <div className='mb-8'>
           <Link
             href='/'
-            className='text-primary hover:underline mb-4 inline-block'
+            className='text-primary mb-4 inline-block'
           >
             &larr; Back to Home
           </Link>
@@ -238,7 +238,7 @@ export default function PrivacyPage() {
               in{' '}
               <a
                 href='https://www.revenuecat.com/privacy'
-                className='text-primary hover:underline'
+                className='text-primary'
               >
                 RevenueCat&apos;s privacy policy
               </a>
@@ -283,7 +283,7 @@ export default function PrivacyPage() {
               report you submitted), email us at{' '}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className='text-primary hover:underline'
+                className='text-primary'
               >
                 {CONTACT_EMAIL}
               </a>
@@ -324,7 +324,7 @@ export default function PrivacyPage() {
               contact us at{' '}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className='text-primary hover:underline'
+                className='text-primary'
               >
                 {CONTACT_EMAIL}
               </a>{' '}
@@ -436,7 +436,7 @@ export default function PrivacyPage() {
               Email:{' '}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className='text-primary hover:underline'
+                className='text-primary'
               >
                 {CONTACT_EMAIL}
               </a>
