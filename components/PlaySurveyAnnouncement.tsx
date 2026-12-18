@@ -12,7 +12,7 @@ export default function PlaySurveyAnnouncement() {
     <aside className={styles.announcement} aria-label='Family Trivia giveaway'>
       <div>
         <p className={styles.announcementTitle}>Win 12 months free!</p>
-        <p>Tell us about your last game to earn a free month and enter the draw.</p>
+        <p>Tell us about your last game for a chance to win a whole year of Family Trivia.</p>
       </div>
       <a className={styles.button} href='/play-survey/?source=web'>
         Show me how <span aria-hidden='true'>→</span>

@@ -117,14 +117,7 @@ export default function PlaySurvey() {
         <h1 id='confirmation-heading' ref={confirmation} tabIndex={-1}>
           {sent === 'survey' ? 'Thanks for sharing how you play!' : 'Your draw entry is in!'}
         </h1>
-        {sent === 'survey' ? (
-          <>
-            <p>We received your survey and draw entry. We’ll email you instructions for claiming your free month.</p>
-            <p>Whether you’re a new or existing subscriber, you can find <strong>Copy support ID</strong> under <strong>About &amp; settings</strong> in the app if we ask for it.</p>
-          </>
-        ) : (
-          <p>We received your entry for the 12-month prize. We’ll use your email to administer the draw and contact the winner.</p>
-        )}
+        <p>You’re in the draw for 12 months of Family Trivia. We’ll pick one winner at random and contact them by email.</p>
         <Link className={styles.textLink} href='/'>Back to Family Trivia</Link>
       </section>
     );
@@ -155,15 +148,15 @@ export default function PlaySurvey() {
           <p className={styles.eyebrow}>Family Trivia giveaway</p>
           <h1 id='survey-heading'>Win <span>12 months free!</span></h1>
           <p className={styles.lead}>
-            Tell us about your last game. Every valid player survey earns one free month of Family
-            Trivia, plus a chance to win 12 extra months. Already subscribed? You can take part too.
+            Tell us about your last game for a chance to win a year of Family Trivia.
+            We’ll pick one winner at random. Already subscribed? You can enter too.
           </p>
           <div className={styles.heroActions}>
             <a className={styles.button} href='#entry' onClick={() => selectKind('survey')}>
               Take the player survey <span aria-hidden='true'>↓</span>
             </a>
             <a className={styles.textLink} href='#entry' onClick={() => selectKind('draw')}>
-              Enter the draw for free
+              Enter without the survey
             </a>
           </div>
           <a className={styles.newLink} href='#download-app'>New here? Get the app</a>
@@ -192,7 +185,7 @@ export default function PlaySurvey() {
             <p>
               {kind === 'survey'
                 ? 'Please answer about a game you played. Leave out children’s names and any other identifying details.'
-                : 'Enter for a chance to win 12 months of Family Trivia. Each eligible entry has the same odds. The free month is a reward for completing a valid player survey.'}
+                : 'Enter for a chance to win 12 months of Family Trivia. Each eligible entry has the same odds.'}
             </p>
           </div>
           <form onSubmit={submit} aria-busy={pending} key={campaign.id}>
@@ -224,9 +217,7 @@ export default function PlaySurvey() {
                 </label>
               </div>
               <p className={styles.hint} id='email-purpose'>
-                {kind === 'survey'
-                  ? 'We use your email to send your reward instructions and administer the draw. No mailing list.'
-                  : 'We use your email to administer the draw and contact the winner. No mailing list.'}
+                We use your email to run the draw and contact the winner. No mailing list.
               </p>
 
               <fieldset disabled={kind === 'draw'} hidden={kind === 'draw'} className={styles.questions}>
@@ -305,7 +296,7 @@ export default function PlaySurvey() {
               </div>
               {error && <p className={styles.error} role='alert'>{error}</p>}
               <button className={styles.button} type='submit'>
-                {pending ? 'Submitting…' : kind === 'survey' ? 'Submit survey' : 'Enter the draw'}
+                {pending ? 'Submitting…' : kind === 'survey' ? 'Submit survey and enter the draw' : 'Enter the draw'}
               </button>
             </fieldset>
           </form>
@@ -331,9 +322,9 @@ export default function PlaySurvey() {
               {kind === 'draw' ? 'Back to the survey' : 'Enter the draw only'} <span aria-hidden='true'>→</span>
             </a>
           </section>
-          <section className={styles.helpCard} aria-labelledby='reward-heading'>
-            <h2 id='reward-heading'>Getting your reward</h2>
-            <p>We’ll email instructions for claiming your free month after we review your survey. Already subscribed? Your free time comes after the period you’ve paid for. Keep your current plan. If we ask for your support ID, open <strong>About &amp; settings</strong> and tap <strong>Copy support ID</strong>.</p>
+          <section className={styles.helpCard} aria-labelledby='winner-heading'>
+            <h2 id='winner-heading'>What if I win?</h2>
+            <p>We’ll email you after the draw to arrange your free year. If you already subscribe, you’ll keep the time you’ve paid for.</p>
           </section>
         </aside>
       </div>
