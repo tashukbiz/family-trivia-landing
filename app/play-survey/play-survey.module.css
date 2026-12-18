@@ -161,6 +161,20 @@
   font-weight: 750;
 }
 
+.countries {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.countries summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.countries p {
+  margin-top: 8px;
+}
+
 .textLink {
   display: inline-block;
   color: var(--teal);

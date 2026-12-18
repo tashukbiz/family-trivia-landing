@@ -216,8 +216,8 @@ export default function PrivacyPage() {
 
           <Section id='subscriptions' title='5. Subscriptions and purchases'>
             <p className='mb-4'>
-              Payments for Family Trivia Premium are processed entirely by
-              Apple through your Apple Account. We never see your payment
+              Payments for Family Trivia subscriptions are processed entirely by
+              Apple or Google Play through your store account. We never see your payment
               details.
             </p>
             <p className='mb-4'>
@@ -225,7 +225,7 @@ export default function PrivacyPage() {
               subscription access. It receives your subscription lifecycle
               information (trials, purchases, renewals, cancellations, and
               expirations), tied to a randomly assigned customer identifier and your
-              device&apos;s transaction data from Apple. If analytics is
+              device&apos;s transaction data from the store. If analytics is
               enabled, the app
               also shares the Google Analytics app-instance identifier with
               RevenueCat so that subscription events can be analyzed together

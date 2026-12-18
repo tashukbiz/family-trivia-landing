@@ -77,7 +77,7 @@ export function parseCampaign(
   const remaining = end.getTime() - Date.parse(serverNow) - requestDuration;
   if (!Number.isFinite(remaining)) return { state: 'unavailable' };
 
-  const eligibleCountries = [...new Set<string>(countries)].filter((country) => country !== 'BR');
+  const eligibleCountries = [...new Set<string>(countries)].filter((country) => !['BR', 'CN', 'JP', 'RU', 'KR', 'VN'].includes(country));
   if (remaining <= 0 || eligibleCountries.length === 0) return { state: 'inactive' };
 
   return {

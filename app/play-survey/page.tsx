@@ -5,8 +5,8 @@ import PlaySurvey from './PlaySurvey';
 import styles from './play-survey.module.css';
 
 export const metadata = buildPageMetadata({
-  title: 'Tell Us How You Play | Family Trivia',
-  description: 'The Family Trivia player survey for adults.',
+  title: 'Player Giveaway | Family Trivia',
+  description: 'See whether the Family Trivia giveaway is open, who can enter and how to take part.',
   path: '/play-survey/',
 });
 

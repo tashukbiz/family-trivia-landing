@@ -6,7 +6,7 @@ const open = {
   id: 'test-play-survey',
   serverNow: '2026-12-18T00:00:00Z',
   endsAt: '2026-12-18T00:00:08Z',
-  countries: ['AU', 'BR', 'US', 'AU'],
+  countries: ['AU', 'BR', 'CN', 'JP', 'RU', 'KR', 'VN', 'US', 'AU'],
   rules: 'Rules and prize value',
   privacy: 'Privacy notice',
 };

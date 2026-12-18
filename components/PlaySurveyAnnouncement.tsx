@@ -9,13 +9,13 @@ export default function PlaySurveyAnnouncement() {
   if (status.state !== 'active') return null;
 
   return (
-    <aside className={styles.announcement} aria-label='Family Trivia player survey'>
+    <aside className={styles.announcement} aria-label='Family Trivia giveaway'>
       <div>
-        <p className={styles.announcementTitle}>Played Family Trivia?</p>
-        <p>Tell us about your last game to get one month of Premium and a chance to win 12 more. For eligible adults 18+.</p>
+        <p className={styles.announcementTitle}>Win 12 months free!</p>
+        <p>Tell us about your last game to earn a free month and enter the draw.</p>
       </div>
       <a className={styles.button} href='/play-survey/?source=web'>
-        Take the survey <span aria-hidden='true'>→</span>
+        Show me how <span aria-hidden='true'>→</span>
       </a>
     </aside>
   );
