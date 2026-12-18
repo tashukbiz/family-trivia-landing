@@ -14,6 +14,13 @@ export default function PlaySurvey() {
   const status = usePlaySurveyCampaign();
   const [search, setSearch] = useState('');
   useEffect(() => setSearch(window.location.search), []);
+  // The target arrives after the campaign lookup, later than the browser's initial anchor jump.
+  useEffect(() => {
+    if (status.state === 'active' && window.location.hash === '#campaign-terms') {
+      document.getElementById('campaign-terms')?.scrollIntoView();
+    }
+  }, [status.state]);
+
   if (status.state !== 'active') {
     let message = 'The Family Trivia giveaway is currently closed.';
     if (status.state === 'checking') message = 'Checking whether the giveaway is open…';
@@ -70,8 +77,8 @@ export default function PlaySurvey() {
       <aside className={styles.help} aria-label='Survey and draw information'>
         <section id='download-app' className={styles.helpCard} aria-labelledby='new-heading'>
           <h2 id='new-heading'>New to Family Trivia?</h2>
-          <p>Download Family Trivia. If you see <strong>Start playing for free</strong> on the subscription screen, you can start a free trial without a card.</p>
-          <p>After your first game, tap <strong>Win 12 months free!</strong> on the final scoreboard to come back here and take the survey.</p>
+          <p>Download Family Trivia and play a game. No purchase is required to enter the draw.</p>
+          <p>After your game, come back to this page and tap <strong>Take the player survey</strong>.</p>
           <DownloadButtons
             placement='web-play-survey'
             iosLabel='App Store'
@@ -89,8 +96,9 @@ export default function PlaySurvey() {
       <section className={styles.terms} id='campaign-terms' aria-labelledby='terms-heading'>
         <h2 id='terms-heading'>Campaign terms</h2>
         <details>
-          <summary>Official rules and prize value</summary>
+          <summary>Official rules and prize</summary>
           <p>{campaign.rules}</p>
+          <p>Questions? <a className={styles.textLink} href='mailto:familytrivia.app@gmail.com'>Contact Family Trivia</a></p>
         </details>
         <details>
           <summary>Campaign privacy notice</summary>

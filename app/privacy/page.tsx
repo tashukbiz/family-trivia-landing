@@ -45,7 +45,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className='text-gray-600 dark:text-gray-400'>
-            Last updated: September 11, 2026
+            Last updated: December 18, 2026
           </p>
         </div>
 
@@ -257,7 +257,7 @@ export default function PrivacyPage() {
               works without them.
             </p>
             <p className='mb-4'>
-              If you enter a Family Trivia giveaway, our hosted survey provider
+              If you enter a Family Trivia giveaway, MailerLite
               collects your email, country and survey answers. We use these to
               learn how adults play, confirm entries and contact the winner.
               You can enter without signing up for marketing. See the giveaway
@@ -369,7 +369,7 @@ export default function PrivacyPage() {
                 feedback
               </li>
               <li>
-                <strong>Hosted survey and email provider:</strong> collecting
+                <strong>MailerLite:</strong> collecting
                 giveaway entries and sending confirmations (section 6)
               </li>
               <li>

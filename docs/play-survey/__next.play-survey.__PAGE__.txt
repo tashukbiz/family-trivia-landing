@@ -1,0 +1,9 @@
+1:"$Sreact.fragment"
+2:I[27112,["/_next/static/chunks/663600986899b21d.js","/_next/static/chunks/63a2c6a1d0c31248.js"],""]
+3:I[36454,["/_next/static/chunks/663600986899b21d.js","/_next/static/chunks/63a2c6a1d0c31248.js"],"Image"]
+4:I[30424,["/_next/static/chunks/663600986899b21d.js","/_next/static/chunks/63a2c6a1d0c31248.js"],"default"]
+5:I[42178,["/_next/static/chunks/8e5cbd5277a6eb4f.js","/_next/static/chunks/351283919579e33c.js"],"OutletBoundary"]
+6:"$Sreact.suspense"
+:HL["/_next/static/chunks/9016087fdbb19029.css","style"]
+0:{"buildId":"j_8yxQamu1E0cptEivHFS","rsc":["$","$1","c",{"children":[["$","div",null,{"className":"play-survey-module__kdjW6G__page","children":[["$","header",null,{"className":"play-survey-module__kdjW6G__header","children":["$","$L2",null,{"className":"play-survey-module__kdjW6G__brand","href":"/","children":[["$","$L3",null,{"src":"/favicon.ico","alt":"","width":32,"height":32}],"Family Trivia"]}]}],["$","main",null,{"className":"play-survey-module__kdjW6G__main","children":["$","$L4",null,{}]}],["$","footer",null,{"className":"play-survey-module__kdjW6G__footer","children":[["$","$L2",null,{"href":"/","children":"Family Trivia home"}],["$","$L2",null,{"href":"/privacy","children":"Site privacy policy"}]]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/9016087fdbb19029.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/63a2c6a1d0c31248.js","async":true}]],["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]]}],"loading":null,"isPartial":false}
+7:null
