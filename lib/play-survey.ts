@@ -6,6 +6,7 @@ export const campaignEndpoint = `${campaignApiBase}/v1/campaign`;
 
 export interface ActiveCampaign {
   id: string;
+  formUrl: string;
   endsAt: Date;
   expiresAt: number;
   expiresAtMonotonic: number;
@@ -20,27 +21,6 @@ export type CampaignStatus =
 
 const sources = ['app', 'instagram', 'facebook', 'tiktok', 'youtube', 'web'] as const;
 type Source = (typeof sources)[number];
-
-export interface SurveyAnswers {
-  age: string;
-  role: string;
-  reason: string;
-  occasion: string;
-  players: string[];
-  style: string;
-  suggestion?: string;
-}
-
-export interface CampaignEntry {
-  campaignId: string;
-  kind: 'survey' | 'draw';
-  adult: boolean;
-  accepted: boolean;
-  email: string;
-  country: string;
-  source: Source;
-  answers?: SurveyAnswers;
-}
 
 export function surveySource(search: string): Source {
   const values = new URLSearchParams(search).getAll('source');
@@ -61,8 +41,9 @@ export function parseCampaign(
   if (payload.active === false) return { state: 'inactive' };
   if (payload.active !== true) return { state: 'unavailable' };
 
-  const { id, endsAt, serverNow, countries, rules, privacy } = payload as Record<string, unknown>;
+  const { id, formUrl, endsAt, serverNow, countries, rules, privacy } = payload as Record<string, unknown>;
   if (
+    typeof formUrl !== 'string' || !URL.canParse(formUrl) ||
     typeof id !== 'string' || !id.trim() ||
     typeof endsAt !== 'string' || typeof serverNow !== 'string' ||
     !Array.isArray(countries) ||
@@ -73,6 +54,8 @@ export function parseCampaign(
     return { state: 'unavailable' };
   }
 
+  const hosted = new URL(formUrl);
+  if (hosted.protocol !== 'https:' || hosted.username || hosted.password) return { state: 'unavailable' };
   const end = new Date(endsAt);
   const remaining = end.getTime() - Date.parse(serverNow) - requestDuration;
   if (!Number.isFinite(remaining)) return { state: 'unavailable' };
@@ -84,6 +67,7 @@ export function parseCampaign(
     state: 'active',
     campaign: {
       id,
+      formUrl: hosted.href,
       endsAt: end,
       expiresAt: now + remaining,
       expiresAtMonotonic: monotonicNow + remaining,
@@ -94,6 +78,12 @@ export function parseCampaign(
   };
 }
 
+// The exclusive deadline is midnight after the final day in UTC−12.
+const calendar = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Etc/GMT+12' });
+export function lastEntryDate(endsAt: Date): string {
+  return calendar.format(endsAt.getTime() - 1);
+}
+
 export function campaignRemaining(campaign: ActiveCampaign): number {
   return Math.min(
     campaign.expiresAt - Date.now(),
@@ -101,35 +91,9 @@ export function campaignRemaining(campaign: ActiveCampaign): number {
   );
 }
 
-export function buildCampaignEntry(
-  data: FormData,
-  campaignId: string,
-  kind: CampaignEntry['kind'],
-  search: string,
-): CampaignEntry {
-  const value = (name: string) => String(data.get(name) ?? '').trim();
-  const entry: CampaignEntry = {
-    campaignId,
-    kind,
-    adult: data.has('adult'),
-    accepted: data.has('accepted'),
-    email: value('email'),
-    country: value('country'),
-    source: surveySource(search),
-  };
-
-  if (kind === 'survey') {
-    const suggestion = value('suggestion');
-    entry.answers = {
-      age: value('age'),
-      role: value('role'),
-      reason: data.has('someoneElse') ? 'Someone else installed it.' : value('reason'),
-      occasion: value('occasion'),
-      players: data.getAll('players').map(String),
-      style: value('style'),
-      ...(suggestion ? { suggestion } : {}),
-    };
-  }
-
-  return entry;
+// Never pass personal data or arbitrary query parameters to the survey provider.
+export function hostedSurveyUrl(formUrl: string, search: string): string {
+  const url = new URL(formUrl);
+  url.searchParams.set('source', surveySource(search));
+  return url.href;
 }

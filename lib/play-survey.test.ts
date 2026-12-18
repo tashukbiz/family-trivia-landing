@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildCampaignEntry, parseCampaign, surveySource } from './play-survey';
+import { hostedSurveyUrl, lastEntryDate, parseCampaign, surveySource } from './play-survey';
 
 const open = {
   active: true,
   id: 'test-play-survey',
+  formUrl: 'https://example.invalid/form',
   serverNow: '2026-12-18T00:00:00Z',
   endsAt: '2026-12-18T00:00:08Z',
   countries: ['AU', 'BR', 'CN', 'JP', 'RU', 'KR', 'VN', 'US', 'AU'],
@@ -17,6 +18,7 @@ describe('play survey availability', () => {
       state: 'active',
       campaign: {
         id: 'test-play-survey',
+        formUrl: open.formUrl,
         endsAt: new Date(open.endsAt),
         expiresAt: 97_200,
         expiresAtMonotonic: 9_000,
@@ -25,6 +27,10 @@ describe('play survey availability', () => {
         privacy: open.privacy,
       },
     });
+  });
+
+  it('shows only the last date anywhere on Earth without a clock or January rollover', () => {
+    expect(lastEntryDate(new Date('2027-01-01T12:00:00Z'))).toBe('31 December 2026');
   });
 
   it('closes unavailable and expired campaigns', () => {
@@ -48,39 +54,14 @@ describe('play survey entries', () => {
     expect(surveySource('')).toBe('web');
   });
 
-  it('maps survey answers and alternate installer to the submission contract', () => {
-    const fields = new FormData();
-    fields.set('adult', 'on');
-    fields.set('accepted', 'on');
-    fields.set('email', ' adult@example.com ');
-    fields.set('country', 'AU');
-    fields.set('age', 'Prefer not to say');
-    fields.set('role', 'Grandparent');
-    fields.set('someoneElse', 'on');
-    fields.set('occasion', ' On a road trip. ');
-    fields.append('players', 'Other adults');
-    fields.append('players', 'Kids aged 6–12');
-    fields.set('style', 'One person read aloud');
-    fields.set('suggestion', '   ');
+  it.each(['', 'http://example.invalid', 'javascript:void(0)', 'https://user:pw@example.invalid'])(
+    'keeps unsafe or missing form URLs out of the announcement (%s)', formUrl => {
+      expect(parseCampaign({ ...open, formUrl }, 0, 0, 0)).toEqual({ state: 'unavailable' });
+    },
+  );
 
-    const expected = {
-      campaignId: 'test-play-survey',
-      kind: 'survey',
-      adult: true,
-      accepted: true,
-      email: 'adult@example.com',
-      country: 'AU',
-      source: 'app',
-      answers: {
-        age: 'Prefer not to say',
-        role: 'Grandparent',
-        reason: 'Someone else installed it.',
-        occasion: 'On a road trip.',
-        players: ['Other adults', 'Kids aged 6–12'],
-        style: 'One person read aloud',
-      },
-    };
-    expect(buildCampaignEntry(fields, 'test-play-survey', 'survey', '?source=app')).toEqual(expected);
-    expect(buildCampaignEntry(fields, 'test-play-survey', 'draw', '?source=app')).not.toHaveProperty('answers');
+  it('only forwards a known source and preserves the provider’s URL', () => {
+    expect(hostedSurveyUrl(open.formUrl + '?lang=en', '?source=app&email=name@example.com'))
+      .toBe('https://example.invalid/form?lang=en&source=app');
   });
 });

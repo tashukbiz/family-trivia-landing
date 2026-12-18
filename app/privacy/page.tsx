@@ -256,6 +256,13 @@ export default function PrivacyPage() {
               delete these cookies through your browser settings; the site
               works without them.
             </p>
+            <p className='mb-4'>
+              If you enter a Family Trivia giveaway, our hosted survey provider
+              collects your email, country and survey answers. We use these to
+              learn how adults play, confirm entries and contact the winner.
+              You can enter without signing up for marketing. See the giveaway
+              privacy notice for details.
+            </p>
           </Section>
 
           <Section id='choices' title='7. Your choices and rights'>
@@ -360,6 +367,10 @@ export default function PrivacyPage() {
               <li>
                 <strong>Airtable:</strong> storing question reports and
                 feedback
+              </li>
+              <li>
+                <strong>Hosted survey and email provider:</strong> collecting
+                giveaway entries and sending confirmations (section 6)
               </li>
               <li>
                 <strong>Ahrefs:</strong> website visit analytics (section 6)
