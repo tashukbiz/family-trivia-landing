@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import DownloadButtons from '@/components/DownloadButtons';
+import PlaySurveyAnnouncement from '@/components/PlaySurveyAnnouncement';
 import styles from './home.module.css';
 
 const homepageFaqs = [
@@ -125,6 +126,7 @@ export default function Home() {
       </header>
 
       <main id='main'>
+        <PlaySurveyAnnouncement />
         <section id='download' className={styles.hero} aria-labelledby='hero-heading'>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>
