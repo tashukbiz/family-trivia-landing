@@ -1,23 +1,35 @@
-const campaignApiBase =
-  process.env.NEXT_PUBLIC_CAMPAIGN_API_URL?.replace(/\/+$/, '') ||
-  'https://api.familytrivia.app';
+// Published with GitHub Pages. No API, start date or subscriber data is needed.
+export const campaign = {
+  enabled: true,
+  // This is MailerLite's public Share URL for the standard form.
+  formUrl: 'https://preview.mailerlite.io/forms/2875629/207183586479048511/share',
+  // Exclusive cutoff at midnight after December 31 in UTC−12.
+  endsAt: new Date('2027-01-01T00:00:00-12:00'),
+  countries: [
+    'AE', 'AG', 'AI', 'AL', 'AM', 'AO', 'AR', 'AT', 'AU', 'AW', 'AZ', 'BA',
+    'BB', 'BD', 'BE', 'BF', 'BG', 'BH', 'BJ', 'BM', 'BN', 'BO', 'BS', 'BT',
+    'BW', 'BY', 'BZ', 'CA', 'CD', 'CF', 'CG', 'CH', 'CI', 'CL', 'CM', 'CO',
+    'CR', 'CV', 'CY', 'CZ', 'DE', 'DJ', 'DK', 'DM', 'DO', 'DZ', 'EC', 'EE',
+    'EG', 'ER', 'ES', 'ET', 'FI', 'FJ', 'FM', 'FR', 'GA', 'GB', 'GD', 'GE',
+    'GH', 'GI', 'GM', 'GN', 'GR', 'GT', 'GW', 'GY', 'HK', 'HN', 'HR', 'HT',
+    'HU', 'ID', 'IE', 'IL', 'IN', 'IQ', 'IS', 'IT', 'JM', 'JO', 'KE', 'KG',
+    'KH', 'KM', 'KN', 'KW', 'KY', 'KZ', 'LA', 'LB', 'LC', 'LI', 'LK', 'LR',
+    'LT', 'LU', 'LV', 'LY', 'MA', 'MC', 'MD', 'ME', 'MG', 'MK', 'ML', 'MM',
+    'MN', 'MO', 'MR', 'MS', 'MT', 'MU', 'MV', 'MW', 'MX', 'MY', 'MZ', 'NA',
+    'NE', 'NG', 'NI', 'NL', 'NO', 'NP', 'NR', 'NZ', 'OM', 'PA', 'PE', 'PG',
+    'PH', 'PK', 'PL', 'PT', 'PW', 'PY', 'QA', 'RO', 'RS', 'RW', 'SA', 'SB',
+    'SC', 'SE', 'SG', 'SI', 'SK', 'SL', 'SM', 'SN', 'SO', 'SR', 'ST', 'SV',
+    'SZ', 'TC', 'TD', 'TG', 'TH', 'TJ', 'TM', 'TN', 'TO', 'TR', 'TT', 'TW',
+    'TZ', 'UA', 'UG', 'US', 'UY', 'UZ', 'VA', 'VC', 'VE', 'VG', 'VU', 'WS',
+    'XK', 'YE', 'ZA', 'ZM', 'ZW',
+  ],
+  rules: 'Family Trivia giveaway • Enter by 31 December 2026. Adults aged 18 or over in the listed markets can enter once by completing the player survey about a game they played. No purchase required. We will draw one winner at random from eligible completed surveys and contact them by email. The prize is 12 months of Family Trivia free. Odds depend on the number of eligible entries. Apple and Google do not sponsor, administer or participate in this giveaway.',
+  privacy: 'MailerLite collects your responses and sends your entry confirmation for Family Trivia. We use your email to contact you if you win and your answers to learn who plays, why and when. Please leave out names and identifying details about children. Marketing emails are optional. Your choice does not affect your entry.',
+};
 
-export const campaignEndpoint = `${campaignApiBase}/v1/campaign`;
-
-export interface ActiveCampaign {
-  id: string;
-  formUrl: string;
-  endsAt: Date;
-  expiresAt: number;
-  expiresAtMonotonic: number;
-  countries: string[];
-  rules: string;
-  privacy: string;
+export function isCampaignOpen(now = Date.now()): boolean {
+  return campaign.enabled && now < campaign.endsAt.getTime();
 }
-
-export type CampaignStatus =
-  | { state: 'checking' | 'inactive' | 'unavailable' }
-  | { state: 'active'; campaign: ActiveCampaign };
 
 const sources = ['app', 'instagram', 'facebook', 'tiktok', 'youtube', 'web'] as const;
 type Source = (typeof sources)[number];
@@ -29,71 +41,14 @@ export function surveySource(search: string): Source {
     : 'web';
 }
 
-export function parseCampaign(
-  payload: unknown,
-  now: number,
-  monotonicNow: number,
-  requestDuration: number,
-): CampaignStatus {
-  if (!payload || typeof payload !== 'object' || !('active' in payload)) {
-    return { state: 'unavailable' };
-  }
-  if (payload.active === false) return { state: 'inactive' };
-  if (payload.active !== true) return { state: 'unavailable' };
-
-  const { id, formUrl, endsAt, serverNow, countries, rules, privacy } = payload as Record<string, unknown>;
-  if (
-    typeof formUrl !== 'string' || !URL.canParse(formUrl) ||
-    typeof id !== 'string' || !id.trim() ||
-    typeof endsAt !== 'string' || typeof serverNow !== 'string' ||
-    !Array.isArray(countries) ||
-    !countries.every((country) => typeof country === 'string' && /^[A-Z]{2}$/.test(country)) ||
-    typeof rules !== 'string' || !rules.trim() ||
-    typeof privacy !== 'string' || !privacy.trim()
-  ) {
-    return { state: 'unavailable' };
-  }
-
-  const hosted = new URL(formUrl);
-  if (hosted.protocol !== 'https:' || hosted.username || hosted.password) return { state: 'unavailable' };
-  const end = new Date(endsAt);
-  const remaining = end.getTime() - Date.parse(serverNow) - requestDuration;
-  if (!Number.isFinite(remaining)) return { state: 'unavailable' };
-
-  const eligibleCountries = [...new Set<string>(countries)].filter((country) => !['BR', 'CN', 'JP', 'RU', 'KR', 'VN'].includes(country));
-  if (remaining <= 0 || eligibleCountries.length === 0) return { state: 'inactive' };
-
-  return {
-    state: 'active',
-    campaign: {
-      id,
-      formUrl: hosted.href,
-      endsAt: end,
-      expiresAt: now + remaining,
-      expiresAtMonotonic: monotonicNow + remaining,
-      countries: eligibleCountries,
-      rules,
-      privacy,
-    },
-  };
-}
-
-// The exclusive deadline is midnight after the final day in UTC−12.
 const calendar = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Etc/GMT+12' });
 export function lastEntryDate(endsAt: Date): string {
   return calendar.format(endsAt.getTime() - 1);
 }
 
-export function campaignRemaining(campaign: ActiveCampaign): number {
-  return Math.min(
-    campaign.expiresAt - Date.now(),
-    campaign.expiresAtMonotonic - performance.now(),
-  );
-}
-
 // Never pass personal data or arbitrary query parameters to the survey provider.
-export function hostedSurveyUrl(formUrl: string, search: string): string {
-  const url = new URL(formUrl);
+export function hostedSurveyUrl(search: string): string {
+  const url = new URL(campaign.formUrl);
   url.searchParams.set('source', surveySource(search));
   return url.href;
 }

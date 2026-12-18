@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import DownloadButtons from '@/components/DownloadButtons';
-import { hostedSurveyUrl, lastEntryDate } from '@/lib/play-survey';
+import { useCampaignSearch } from '@/lib/useCampaignSearch';
+import { campaign, hostedSurveyUrl, lastEntryDate } from '@/lib/play-survey';
 import { usePlaySurveyCampaign } from '@/lib/usePlaySurveyCampaign';
 import styles from './play-survey.module.css';
 
@@ -11,20 +12,18 @@ const regionNames = new Intl.DisplayNames('en', { type: 'region' });
 const formatCountries = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 
 export default function PlaySurvey() {
-  const status = usePlaySurveyCampaign();
-  const [search, setSearch] = useState('');
-  useEffect(() => setSearch(window.location.search), []);
-  // The target arrives after the campaign lookup, later than the browser's initial anchor jump.
+  const open = usePlaySurveyCampaign();
+  const search = useCampaignSearch();
   useEffect(() => {
-    if (status.state === 'active' && window.location.hash === '#campaign-terms') {
+    if (open && window.location.hash === '#campaign-terms') {
       document.getElementById('campaign-terms')?.scrollIntoView();
     }
-  }, [status.state]);
+  }, [open]);
 
-  if (status.state !== 'active') {
-    let message = 'The Family Trivia giveaway is currently closed.';
-    if (status.state === 'checking') message = 'Checking whether the giveaway is open…';
-    if (status.state === 'unavailable') message = 'The giveaway is temporarily unavailable. Please try again later.';
+  if (!open) {
+    const message = open === null
+      ? 'Checking whether the giveaway is open…'
+      : 'The Family Trivia giveaway is currently closed.';
     return (
       <section className={styles.message} aria-labelledby='survey-status-heading'>
         <h1 id='survey-status-heading'>Family Trivia giveaway</h1>
@@ -34,7 +33,6 @@ export default function PlaySurvey() {
     );
   }
 
-  const { campaign } = status;
   const countries = campaign.countries
     .map((code) => ({ code, name: regionNames.of(code) ?? code }))
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -51,7 +49,7 @@ export default function PlaySurvey() {
             We’ll pick one winner at random. Already subscribed? You can enter too.
           </p>
           <div className={styles.heroActions}>
-            <a className={styles.button} href={hostedSurveyUrl(campaign.formUrl, search)} referrerPolicy='no-referrer'>
+            <a className={styles.button} href={hostedSurveyUrl(search)} referrerPolicy='no-referrer'>
               Take the player survey <span aria-hidden='true'>↗</span>
             </a>
           </div>
